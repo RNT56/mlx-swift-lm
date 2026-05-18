@@ -36,7 +36,7 @@ let package = Package(
             targets: ["IntegrationTestHelpers"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/RNT56/mlx-swift", revision: "8f0c31079d00337717462276fc955c841f3f2022"),
+        .package(url: "https://github.com/RNT56/mlx-swift", revision: "a788b914d8b8e66b2f26e2165e738493f921a897"),
         .package(url: "https://github.com/swiftlang/swift-syntax.git", "600.0.0" ..< "604.0.0"),
     ],
     targets: [
