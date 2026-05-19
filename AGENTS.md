@@ -1,11 +1,11 @@
-# Agent Notes for the Schtack MLX Swift LM Fork
+# Agent Notes for the RNT56 MLX Swift LM Fork
 
-This repository is the `RNT56/mlx-swift-lm` fork used by Schtack projects. Treat it as an integrated fork layered on top of `RNT56/mlx-swift`.
+This repository is the `RNT56/mlx-swift-lm` fork used by downstream projects. Treat it as an integrated fork layered on top of `RNT56/mlx-swift`.
 
 ## Branch Model
 
 - `main` is the current integrated fork state for downstream consumers.
-- `schtack/turboquant-kv` intentionally points at the same commit as `main`. Keep this branch as a named integration branch for Schtack work.
+- Historical integration branches may point at the same commit as `main`. Treat those as compatibility refs, not as the canonical branch names for new work.
 - Do not assume older topic branches are active. Most remote branches are historical experiments or upstream maintenance work.
 
 As of 2026-05-18, active branches should contain this expected code baseline:
@@ -34,7 +34,7 @@ The expected `Package.swift` dependency is:
 ```swift
 .package(
     url: "https://github.com/RNT56/mlx-swift",
-    revision: "cd634260267dcd8e691bcb2ef9088c2050ca1f99"
+    revision: "bdba46d7963adf20bd5e6a5efbd4c311418f6c1c"
 )
 ```
 
@@ -42,13 +42,13 @@ That `mlx-swift` revision points its MLX submodule at:
 
 ```text
 RNT56/mlx:
-d0f12cb564e8e1f0514104a5db7bd29ad08f1785
-Add embedded Metal default library fallback
+28fcad8a5dfcf465202c328a26393ee517794e0f
+Find SwiftPM metallib bundle near test binary
 ```
 
-Do not downgrade this dependency to the older `3ee44c63efe8a07edd37ee44a82af7be1d455e91` pin when preserving Schtack runtime behavior.
+Do not downgrade this dependency to an older runtime pin when preserving downstream runtime behavior.
 
-## Important Schtack Changes
+## Important Downstream Changes
 
 The active branch must include the LM-side TurboQuant and robustness work, including:
 
@@ -97,7 +97,7 @@ swift test --filter TurboQuantProfileTests
 When this repo gets a new commit that downstream apps should consume:
 
 1. Confirm `Package.swift` still pins the intended `RNT56/mlx-swift` revision.
-2. Push both `main` and `schtack/turboquant-kv` if they are meant to stay equivalent.
+2. Push any compatibility refs only when they are intentionally meant to stay equivalent.
 3. Update downstream app pins, especially `RNT56/pines`, to the matching `mlx-swift` and `mlx-swift-lm` commits.
 
 For `pines`, `project.yml` is the source of truth for XcodeGen package pins. Regenerate/check `Pines.xcodeproj/project.pbxproj` after changing it.
