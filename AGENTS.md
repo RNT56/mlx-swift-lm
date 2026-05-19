@@ -25,6 +25,7 @@ The intended stack is:
 RNT56/mlx-swift-lm
   -> RNT56/mlx-swift
       -> RNT56/mlx
+      -> RNT56/mlx-c
 ```
 
 This repo owns the `RNT56/mlx-swift-lm -> RNT56/mlx-swift` link in `Package.swift`.
@@ -34,7 +35,7 @@ The expected `Package.swift` dependency is:
 ```swift
 .package(
     url: "https://github.com/RNT56/mlx-swift",
-    revision: "bdba46d7963adf20bd5e6a5efbd4c311418f6c1c"
+    revision: "e2ea10cd7febaa13ca7d7ff5fb2329e912e6ae77"
 )
 ```
 
@@ -44,6 +45,10 @@ That `mlx-swift` revision points its MLX submodule at:
 RNT56/mlx:
 28fcad8a5dfcf465202c328a26393ee517794e0f
 Find SwiftPM metallib bundle near test binary
+
+RNT56/mlx-c:
+7eb3063affcdea9659bbf57aef66b666dcfd369c
+Expose quantized SDPA C API
 ```
 
 Do not downgrade this dependency to an older runtime pin when preserving downstream runtime behavior.
