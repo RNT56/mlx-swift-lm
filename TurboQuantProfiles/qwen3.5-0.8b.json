@@ -1,0 +1,117 @@
+{
+  "schema_version": 2,
+  "id": "qwen3.5-0.8b",
+  "exact_model_ids": [],
+  "model_patterns": [
+    "*qwen3.5-0.8b",
+    "*qwen3.5-0.8b-*",
+    "*qwen3-5-0.8b",
+    "*qwen3-5-0.8b-*",
+    "*qwen35-0.8b",
+    "*qwen35-0.8b-*",
+    "*qwen-3.5-0.8b",
+    "*qwen-3.5-0.8b-*",
+    "*qwen-3-5-0.8b",
+    "*qwen-3-5-0.8b-*"
+  ],
+  "include_patterns": [
+    "*qwen3.5-0.8b",
+    "*qwen3.5-0.8b-*",
+    "*qwen3-5-0.8b",
+    "*qwen3-5-0.8b-*",
+    "*qwen35-0.8b",
+    "*qwen35-0.8b-*",
+    "*qwen-3.5-0.8b",
+    "*qwen-3.5-0.8b-*",
+    "*qwen-3-5-0.8b",
+    "*qwen-3-5-0.8b-*"
+  ],
+  "exclude_patterns": [
+    "*embedding*",
+    "*embed*",
+    "*reranker*",
+    "*reward*",
+    "*classifier*",
+    "*vl*",
+    "*vision*",
+    "*video*",
+    "*audio*",
+    "*omni*",
+    "*llava*",
+    "*bunny*",
+    "*paligemma*",
+    "*pixtral*",
+    "*molmo*",
+    "*moondream*",
+    "*idefics*",
+    "*qwen2*",
+    "*qwen-2*",
+    "*qwen2.5*",
+    "*qwen-2.5*",
+    "*qwen2-5*",
+    "*qwen-2-5*",
+    "*qwen3-next*",
+    "*qwen3next*",
+    "*qwen-3-next*",
+    "*qwen3.7*",
+    "*qwen-3.7*",
+    "*qwen3-7*",
+    "*qwen-3-7*",
+    "*moe*",
+    "*a3b*",
+    "*a10b*",
+    "*a17b*",
+    "*a22b*"
+  ],
+  "architecture": "qwen3_5",
+  "model_types": [
+    "qwen3_5",
+    "qwen3_5_text"
+  ],
+  "modalities": [
+    "text",
+    "visionText"
+  ],
+  "min_parameters_b": 0.7,
+  "max_parameters_b": 1,
+  "requires_model_type": true,
+  "requires_head_dimensions": true,
+  "supported_key_head_dimensions": [
+    256
+  ],
+  "supported_value_head_dimensions": [
+    256
+  ],
+  "recommended_scheme": "turbo4v2",
+  "fallback_scheme": "turbo3_5",
+  "key_bits": 3.5,
+  "value_bits": 4,
+  "group_size": 64,
+  "safe_mask_modes": [
+    "none",
+    "causal"
+  ],
+  "supported_context_lengths": [
+    4096,
+    8192,
+    16384,
+    32768,
+    65536
+  ],
+  "safe_context_length": 65536,
+  "quality_profile": "balanced",
+  "backend": "metalPolarQJL",
+  "optimization_policy": "auto",
+  "requires_metal_self_test": true,
+  "requires_fused_attention_self_test": false,
+  "status": "experimental",
+  "source": "profile-audit-2026-05-23",
+  "confidence": 0.85,
+  "measured": {},
+  "notes": [
+    "Uses ordinary MLX model weights; TurboQuant applies only to runtime KV-cache state.",
+    "Measured quality and throughput fields are intentionally empty until reproduced on target hardware.",
+    "Runtime shape checks and Metal self-tests remain authoritative.",
+    "Qwen3.5 and Qwen3.6 profiles are config-backed with verified 256-dimensional key and value heads."
+  ]
+}
