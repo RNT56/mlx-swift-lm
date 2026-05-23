@@ -5,12 +5,14 @@
   "model_patterns": [
     "*mistral-7b",
     "*mistral-7b-*",
-    "*mistral*7b*"
+    "*mistral7b",
+    "*mistral7b-*"
   ],
   "include_patterns": [
     "*mistral-7b",
     "*mistral-7b-*",
-    "*mistral*7b*"
+    "*mistral7b",
+    "*mistral7b-*"
   ],
   "exclude_patterns": [
     "*embedding*",
@@ -30,6 +32,12 @@
     "*molmo*",
     "*moondream*",
     "*idefics*",
+    "*mixtral*",
+    "*pixtral*",
+    "*mamba-codestral*",
+    "*mamba*codestral*",
+    "*mllama*",
+    "*llama*",
     "*e5-*"
   ],
   "architecture": "mistral",
@@ -41,6 +49,8 @@
   ],
   "min_parameters_b": 6.5,
   "max_parameters_b": 7.5,
+  "requires_model_type": true,
+  "requires_head_dimensions": true,
   "supported_key_head_dimensions": [
     128
   ],
@@ -74,8 +84,6 @@
   "confidence": 0.75,
   "measured": {},
   "notes": [
-    "Uses ordinary MLX model weights; TurboQuant applies only to runtime KV-cache state.",
-    "Measured quality and throughput fields are intentionally empty until reproduced on target hardware.",
-    "Runtime shape checks and Metal self-tests remain authoritative."
+    "Mistral profiles are config-backed experimental profiles gated on model_type, nested text_config.model_type where required, and explicit KV head dimensions."
   ]
 }

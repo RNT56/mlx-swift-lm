@@ -1,0 +1,84 @@
+{
+  "schema_version": 2,
+  "id": "pixtral-12b",
+  "exact_model_ids": [],
+  "model_patterns": [
+    "*pixtral-12b",
+    "*pixtral-12b-*",
+    "*pixtral-12b-2409",
+    "*pixtral-12b-2409-*"
+  ],
+  "include_patterns": [
+    "*pixtral-12b",
+    "*pixtral-12b-*",
+    "*pixtral-12b-2409",
+    "*pixtral-12b-2409-*"
+  ],
+  "exclude_patterns": [
+    "*embedding*",
+    "*embed*",
+    "*reranker*",
+    "*reward*",
+    "*classifier*",
+    "*video*",
+    "*audio*",
+    "*omni*",
+    "*llava*",
+    "*bunny*",
+    "*paligemma*",
+    "*molmo*",
+    "*moondream*",
+    "*idefics*",
+    "*mixtral*"
+  ],
+  "architecture": "pixtral",
+  "model_types": [
+    "pixtral"
+  ],
+  "modalities": [
+    "visionText"
+  ],
+  "min_parameters_b": 11,
+  "max_parameters_b": 13,
+  "text_config_model_types": [
+    "mistral"
+  ],
+  "requires_model_type": true,
+  "requires_text_config_model_type": true,
+  "requires_head_dimensions": true,
+  "supported_key_head_dimensions": [
+    128
+  ],
+  "supported_value_head_dimensions": [
+    128
+  ],
+  "recommended_scheme": "turbo4v2",
+  "fallback_scheme": "turbo3_5",
+  "key_bits": 3.5,
+  "value_bits": 4,
+  "group_size": 64,
+  "safe_mask_modes": [
+    "none",
+    "causal"
+  ],
+  "supported_context_lengths": [
+    4096,
+    8192,
+    16384,
+    32768,
+    65536
+  ],
+  "safe_context_length": 65536,
+  "quality_profile": "balanced",
+  "backend": "metalPolarQJL",
+  "optimization_policy": "auto",
+  "requires_metal_self_test": true,
+  "requires_fused_attention_self_test": false,
+  "status": "experimental",
+  "source": "profile-audit-2026-05-23",
+  "confidence": 0.75,
+  "measured": {},
+  "notes": [
+    "Mistral profiles are config-backed experimental profiles gated on model_type, nested text_config.model_type where required, and explicit KV head dimensions."
+  ]
+}

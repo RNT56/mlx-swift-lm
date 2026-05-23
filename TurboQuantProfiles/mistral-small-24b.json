@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "id": "mistral-small-24b",
+  "exact_model_ids": [],
+  "model_patterns": [
+    "*mistral-small",
+    "*mistral-small-*",
+    "*mistral-small-24b",
+    "*mistral-small-24b-*",
+    "*mistral-small-instruct",
+    "*mistral-small-instruct-*"
+  ],
+  "include_patterns": [
+    "*mistral-small",
+    "*mistral-small-*",
+    "*mistral-small-24b",
+    "*mistral-small-24b-*",
+    "*mistral-small-instruct",
+    "*mistral-small-instruct-*"
+  ],
+  "exclude_patterns": [
+    "*embedding*",
+    "*embed*",
+    "*reranker*",
+    "*reward*",
+    "*classifier*",
+    "*vl*",
+    "*vision*",
+    "*video*",
+    "*audio*",
+    "*omni*",
+    "*llava*",
+    "*bunny*",
+    "*paligemma*",
+    "*pixtral*",
+    "*molmo*",
+    "*moondream*",
+    "*idefics*",
+    "*mixtral*",
+    "*pixtral*",
+    "*mamba-codestral*",
+    "*mamba*codestral*",
+    "*mllama*",
+    "*llama*",
+    "*3.1*",
+    "*3-1*",
+    "*3.2*",
+    "*3-2*",
+    "*small-4*"
+  ],
+  "architecture": "mistral",
+  "model_types": [
+    "mistral"
+  ],
+  "modalities": [
+    "text"
+  ],
+  "min_parameters_b": 23,
+  "max_parameters_b": 25.5,
+  "requires_model_type": true,
+  "requires_head_dimensions": true,
+  "supported_key_head_dimensions": [
+    128
+  ],
+  "supported_value_head_dimensions": [
+    128
+  ],
+  "recommended_scheme": "turbo4v2",
+  "fallback_scheme": "turbo3_5",
+  "key_bits": 3.5,
+  "value_bits": 4,
+  "group_size": 64,
+  "safe_mask_modes": [
+    "none",
+    "causal"
+  ],
+  "supported_context_lengths": [
+    4096,
+    8192,
+    16384,
+    32768,
+    65536
+  ],
+  "safe_context_length": 65536,
+  "quality_profile": "balanced",
+  "backend": "metalPolarQJL",
+  "optimization_policy": "auto",
+  "requires_metal_self_test": true,
+  "requires_fused_attention_self_test": false,
+  "status": "experimental",
+  "source": "profile-audit-2026-05-23",
+  "confidence": 0.75,
+  "measured": {},
+  "notes": [
+    "Mistral profiles are config-backed experimental profiles gated on model_type, nested text_config.model_type where required, and explicit KV head dimensions."
+  ]
+}
