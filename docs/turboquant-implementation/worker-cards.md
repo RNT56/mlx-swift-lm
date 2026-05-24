@@ -14,6 +14,14 @@ Use the Pines [Worker Launch Schedule](https://github.com/RNT56/pines/blob/main/
 
 W4 is the first LM implementation branch. W14A and W15A may be designed earlier, but activation waits for their wave gates.
 
+PR target for worker branches:
+
+```text
+codex/turboquant-completion-hardening
+```
+
+PR sequencing and final default-branch merge gates are defined in the Pines [PR and Merge Plan](https://github.com/RNT56/pines/blob/main/docs/turboquant-implementation/15-pr-merge-plan.md).
+
 ## Wave 0 - W4 typed errors and no fatal/zero
 
 Branch: `tq/lm-typed-errors-no-zero`
