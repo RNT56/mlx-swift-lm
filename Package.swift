@@ -41,7 +41,7 @@ let package = Package(
     dependencies: [
         .package(
             url: "https://github.com/RNT56/mlx-swift",
-            revision: "2064810c5b9b11b5dfdaf1a94ebff940d18fa649"),
+            revision: "cbbfa6d82100ebc0dfbf29c91586adfeb0e6e37b"),
         .package(url: "https://github.com/swiftlang/swift-syntax.git", "600.0.0" ..< "604.0.0"),
     ],
     targets: [
