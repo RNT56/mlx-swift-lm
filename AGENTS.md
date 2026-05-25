@@ -35,7 +35,7 @@ The expected `Package.swift` dependency is:
 ```swift
 .package(
     url: "https://github.com/RNT56/mlx-swift",
-    revision: "d1c2f16df201f2d8fed615ac474c072e42774dd0"
+    revision: "c13bf4998f49a8b1772fbed79d94127e06610aae"
 )
 ```
 
