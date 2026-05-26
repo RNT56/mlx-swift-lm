@@ -37,11 +37,14 @@ let package = Package(
         .executable(
             name: "TurboQuantModelBenchmark",
             targets: ["TurboQuantModelBenchmark"]),
+        .executable(
+            name: "TurboQuantQwenProof",
+            targets: ["TurboQuantQwenProof"]),
     ],
     dependencies: [
         .package(
             url: "https://github.com/RNT56/mlx-swift",
-            revision: "c368fc34749fd5ee0bf9946b178c2bd1ddf45a59"),
+            revision: "f953ffa250d3c6625b263cc009a648f758d8d189"),
         .package(url: "https://github.com/swiftlang/swift-syntax.git", "600.0.0" ..< "604.0.0"),
     ],
     targets: [
@@ -125,6 +128,14 @@ let package = Package(
                 .product(name: "MLX", package: "mlx-swift"),
             ],
             path: "tools/TurboQuantModelBenchmark"
+        ),
+        .executableTarget(
+            name: "TurboQuantQwenProof",
+            dependencies: [
+                "MLXLMCommon",
+                .product(name: "MLX", package: "mlx-swift"),
+            ],
+            path: "tools/TurboQuantQwenProof"
         ),
         .testTarget(
             name: "MLXLMTests",
