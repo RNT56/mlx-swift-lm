@@ -43,11 +43,14 @@ let package = Package(
         .executable(
             name: "TurboQuantQwenProof",
             targets: ["TurboQuantQwenProof"]),
+        .executable(
+            name: "TurboQuantInferenceParity",
+            targets: ["TurboQuantInferenceParity"]),
     ],
     dependencies: [
         .package(
             url: "https://github.com/RNT56/mlx-swift",
-            revision: "d47300f02ba98fb2ee4d5e48b286c4d129cb1ed4"),
+            revision: "f7bbe43796598fe0fb6d87428ac98e25a4b58fb0"),
         .package(url: "https://github.com/swiftlang/swift-syntax.git", "600.0.0" ..< "604.0.0"),
     ],
     targets: [
@@ -147,6 +150,16 @@ let package = Package(
                 .product(name: "MLX", package: "mlx-swift"),
             ],
             path: "tools/TurboQuantQwenProof"
+        ),
+        .executableTarget(
+            name: "TurboQuantInferenceParity",
+            dependencies: [
+                "IntegrationTestHelpers",
+                "MLXLLM",
+                "MLXLMCommon",
+                .product(name: "MLX", package: "mlx-swift"),
+            ],
+            path: "tools/TurboQuantInferenceParity"
         ),
         .testTarget(
             name: "MLXLMTests",
