@@ -22,14 +22,25 @@ https://github.com/RNT56/pines/blob/main/docs/turboquant-implementation/15-pr-me
 
 Current status:
 
-- The Pines local compatibility pair is green with this branch at
-  `6d2d791a12e60dc1bd7534d6c95454a2284edf8c`.
-- This branch pins `mlx-swift`
-  `13b0b9399df2d20ceda1695d248064b7964bb28d`, the release-green core branch.
-- Full `swift test` and `swift build --target MLXLMCommon` pass for this branch.
+- The active Pines compatibility pair is non-green. Local TurboQuant gates and
+  synthetic app-host smoke have passed in recent runs, but product promotion
+  still requires same-report real-model quality/throughput evidence, physical
+  device evidence, and compatibility-pair proof.
+- The current continuation anchor is
+  [TurboQuant Continuation Handoff - 2026-06-07](continuation-handoff-2026-06-07.md).
+  Start there before changing code. It records the latest implementation state,
+  artifacts, verified commands, known nonclaims, and the first rerun command.
+- The practical upstream-comparable route is affine K8/V4. Upstream's pinned
+  README K8+V4 row is the mixed affine route, not the PolarWHT-V scaffold.
+  Full `polarWHTV3` and `hybridK8PolarWHTV3/V4` remain experimental diagnostics
+  and are blocked from default promotion.
+- Native Sparse-V threshold, top-k, cumulative-mass, hybrid, pageTopK, and
+  CandidateSparse diagnostics are wired, but the measured sparse family is
+  rejected for promotion. Sparse-V auto policy now resolves to off; only
+  explicit proof/debug requests can activate sparse modes.
 - Snapshot and speculative contracts are implemented, but product activation
-  remains controlled by Pines admission, compatibility, and real-device evidence
-  gates.
+  remains controlled by Pines admission, compatibility, quality, fallback,
+  memory, and real-device evidence gates.
 
 For this repo, the launch order is:
 
@@ -75,7 +86,10 @@ compatibility pair and Pines production pin gate recorded in the Pines packet.
 3. [Cache Lifecycle](cache-lifecycle.md)
 4. [Fallback Policy](fallback-policy.md)
 5. [Model Profile v2 and Quality](model-profile-v2-quality.md)
-6. [KV Snapshots and Speculative Verifier](kv-snapshots-speculative.md)
+6. [Current Paths and Benchmarks](current-paths-and-benchmarks.md)
+7. [External Port Optimization Map](external-port-optimization-map.md)
+8. [TurboQuant Continuation Handoff - 2026-06-07](continuation-handoff-2026-06-07.md)
+9. [KV Snapshots and Speculative Verifier](kv-snapshots-speculative.md)
 
 ## Non-negotiables
 
